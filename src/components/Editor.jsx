@@ -3,10 +3,12 @@ import Toolbar from "./Toolbar.jsx";
 
 function Editor({ document, canShare, onSave, onShare }) {
   const [title, setTitle] = useState(document.title || "");
+  const [content, setContent] = useState(document.content || "");
   const editorRef = useRef(null);
 
   useEffect(() => {
     setTitle(document.title || "");
+    setContent(document.content || "");
 
     if (editorRef.current) {
       editorRef.current.innerHTML = document.content || "";
@@ -16,13 +18,14 @@ function Editor({ document, canShare, onSave, onShare }) {
   function handleFormat(command, value = null) {
     editorRef.current?.focus();
     window.document.execCommand(command, false, value);
+    setContent(editorRef.current?.innerHTML || "");
   }
 
   function handleSave() {
     onSave({
       ...document,
       title,
-      content: editorRef.current?.innerHTML || "",
+      content,
     });
   }
 
@@ -56,6 +59,7 @@ function Editor({ document, canShare, onSave, onShare }) {
         ref={editorRef}
         className="rich-editor"
         contentEditable
+        onInput={(event) => setContent(event.currentTarget.innerHTML)}
         suppressContentEditableWarning
         aria-label="Document content editor"
       />
