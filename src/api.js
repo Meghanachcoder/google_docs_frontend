@@ -33,7 +33,7 @@ export async function createDocument(ownerId) {
 }
 
 export async function saveDocument(documentId, payload) {
-  const response = await api.patch(`/documents/${documentId}`, payload);
+  const response = await api.post(`/documents/${documentId}/save`, payload);
   return response.data;
 }
 
